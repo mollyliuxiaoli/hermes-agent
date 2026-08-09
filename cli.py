@@ -607,6 +607,16 @@ def load_cli_config() -> Dict[str, Any]:
         if redact is not None:
             os.environ["HERMES_REDACT_SECRETS"] = str(redact).lower()
 
+    # Workflow callers may provide ephemeral per-invocation overrides.  Read
+    # them after file config is merged so an omitted flag preserves the exact
+    # existing behavior, while an explicit flag wins for this process only.
+    one_shot_reasoning = os.environ.get("HERMES_ONE_SHOT_REASONING_EFFORT")
+    if one_shot_reasoning is not None:
+        defaults.setdefault("agent", {})["reasoning_effort"] = one_shot_reasoning
+    one_shot_tier = os.environ.get("HERMES_ONE_SHOT_SERVICE_TIER")
+    if one_shot_tier is not None:
+        defaults.setdefault("agent", {})["service_tier"] = one_shot_tier
+
     return defaults
 
 # Load configuration at module startup

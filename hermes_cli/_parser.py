@@ -267,6 +267,20 @@ def build_top_level_parser():
         default=None,
         help="Inference provider (default: auto). Built-in or a user-defined name from `providers:` in config.yaml.",
     )
+    _inherited_flag(
+        chat_parser,
+        "--reasoning-effort",
+        choices=("none", "minimal", "low", "medium", "high", "xhigh"),
+        default=None,
+        help="One-shot reasoning effort override; does not persist to config.yaml.",
+    )
+    _inherited_flag(
+        chat_parser,
+        "--service-tier",
+        choices=("normal", "priority"),
+        default=None,
+        help="One-shot service tier override; does not persist to config.yaml.",
+    )
     chat_parser.add_argument(
         "-v", "--verbose", action="store_true", help="Verbose output"
     )

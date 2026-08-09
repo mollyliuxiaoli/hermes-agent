@@ -1438,6 +1438,14 @@ def cmd_chat(args):
     if getattr(args, "ignore_rules", False):
         os.environ["HERMES_IGNORE_RULES"] = "1"
 
+    # Per-call workflow overrides are intentionally ephemeral.  They are
+    # consumed by cli.load_cli_config() before CLI_CONFIG is constructed and
+    # never written to the user's config file.
+    if getattr(args, "reasoning_effort", None) is not None:
+        os.environ["HERMES_ONE_SHOT_REASONING_EFFORT"] = args.reasoning_effort
+    if getattr(args, "service_tier", None) is not None:
+        os.environ["HERMES_ONE_SHOT_SERVICE_TIER"] = args.service_tier
+
     # --source: tag session source for filtering (e.g. 'tool' for third-party integrations)
     if getattr(args, "source", None):
         os.environ["HERMES_SESSION_SOURCE"] = args.source
